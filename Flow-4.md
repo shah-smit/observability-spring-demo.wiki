@@ -1,11 +1,10 @@
-Flow #1
-
 Steps:
 Log > Filebeat > Kafka > LogStash > Elastic Search > Kibana
 
 Details:
 Spring Application Log (Similiar to Step #1 logfile)
-[Put Image here]
+
+![Console Output](https://github.com/shah-smit/observability-spring-demo/blob/master/logs/screenshots/flow%20%234/Console%20Output.png)
 
 Filebeat will read the log and push it to Kafka on a topic `test`, consumer for Kafka the message sent from Filebeat will look like:
 
@@ -71,4 +70,4 @@ Once its received by Kafka, so will Logstash receive it (console from Logstash)
 
 After which the following will be shown in Kibana:
 
-[Kibana Pic]
+![Kibana Output](https://github.com/shah-smit/observability-spring-demo/blob/master/logs/screenshots/flow%20%234/Kibana%20Output.png)
