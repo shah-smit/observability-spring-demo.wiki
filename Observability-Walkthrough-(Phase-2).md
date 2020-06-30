@@ -59,4 +59,4 @@ LogStash receives the log from Filebeat, sample:
 After which, Logs are sent to elastic search and finally displayed on Kibana:
 ![Audit Tagged Log](https://github.com/shah-smit/observability-spring-demo/blob/master/logs/screenshots/Audit_tagged.png)
 
-CSV Reporting Sample: [https://github.com/shah-smit/observability-spring-demo/blob/master/logs/screenshots/Audit_Tagged_logs.csv](Audit Tagged Log CSV)
+CSV Reporting Sample: [Audit Tagged Log CSV](https://github.com/shah-smit/observability-spring-demo/blob/master/logs/screenshots/Audit_Tagged_logs.csv)
