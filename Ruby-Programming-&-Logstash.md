@@ -120,3 +120,28 @@ end
 ```
 
 In the above, there are few things happening, however at the end, method `build_wbsp` return a `wbsp` formatted string.
+
+
+Additionally, all the above is attributed i.e. when the data goes to elastic search it will be indexed based on attribute names.
+
+```ruby
+{
+           "@version" => "1",
+             "weight" => 100,
+         "customerid" => "smit",
+          "last_name" => "shah",
+                "age" => 10,
+             "header" => {
+        "endpoint" => "/pay"
+    },
+            "message" => "{\"customerid\":\"smit\",\"last_name\":\"shah\",\"age\":10,\"height\":10,\"weight\":100,\"automated_email\":false, \"header\": { \"endpoint\":\"/pay\"}, \"transaction\": { \"amount\":\"100.50\", \"currency\" : \"SGD\"}}",
+    "automated_email" => false,
+         "@timestamp" => 2020-09-11T17:38:48.636Z,
+        "wbsp_format" => "smit           1005000000000002",
+             "height" => 10,
+        "transaction" => {
+          "amount" => "100.50",
+        "currency" => "SGD"
+    }
+}
+```
