@@ -26,7 +26,7 @@ I will need to generate the below WBSP Format:
 
 Here is the logstash:
 
-```
+```ruby
 filter {
       json {
         source => "message"
