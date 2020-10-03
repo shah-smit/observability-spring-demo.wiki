@@ -163,3 +163,11 @@ for hit in res['hits']['hits']:
     hs.write("\n")
 hs.close()
 ```
+
+Ref:
+
+![Kibana_view](https://github.com/shah-smit/observability-spring-demo/blob/master/python/screenshots/kibana_view.png)
+
+![File Output View](https://github.com/shah-smit/observability-spring-demo/blob/master/python/screenshots/File_output.png)
+
+![Directory_view](https://github.com/shah-smit/observability-spring-demo/blob/master/python/screenshots/Directory_view.png)
