@@ -1,11 +1,5 @@
 The particular demo, show how we can use ElasticSearch to query a particular index within a time range, and perform action based on the data returned.
 
-Assumptions:
-- In this use-case, I have assumed that that needs to be query 24hour records from previous day 11.30pm to today 11.30pm.
-- There is no cron-job to trigger the build for the python script.
-- Logstash will be sending data to Elastic search on index `business_logstash_wbsp`
-- Ruby Script at Logstash is still generating the WBSP format.
-
 Elastic Search Query:
 ```
 GET /business_logstash_wbsp/_search
@@ -163,6 +157,12 @@ for hit in res['hits']['hits']:
     hs.write("\n")
 hs.close()
 ```
+
+Assumptions / Considerations:
+- In this use-case, I have assumed that that needs to be query 24hour records from previous day 11.30pm to today 11.30pm. [Can be changed, but will require code modifications]
+- No cron-job has been written (yet) to trigger the build for this python script to run and generate the file.
+- Logstash will be sending data to Elastic search on index `business_logstash_wbsp` [Can be changed, but will require code modifications]
+- Ruby Script at Logstash is still generating the WBSP format. The logic can be brought to python level, but may require additional effort.
 
 Ref:
 
