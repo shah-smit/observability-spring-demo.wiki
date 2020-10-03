@@ -8,20 +8,20 @@ GET /business_logstash_wbsp/_search
    "query":{
       "range":{
          "@timestamp":{
-            "gte":"2020-10-01T00:01:00",
-            "lt":"2020-10-03T16:00:00"
+            "gte":"2020-10-03T15:30:00",
+            "lt":"2020-10-04T15:30:00"
          }
       }
    }
 }
 ```
 
-The above query, is searching the index `business_logstash_wbsp` for the data between `2020-10-01T00:01:00` and `2020-10-03T16:00:00`. During the fetch, it will only gather field `wbsp` and no other field.
+The above query, is searching the index `business_logstash_wbsp` for the data between `2020-10-03T15:30:00` and `2020-10-04T15:30:00`. During the fetch, it will only gather field `wbsp` and no other field.
 
 The output of the query looks like:
 ```
 {
-  "took" : 1,
+  "took" : 2,
   "timed_out" : false,
   "_shards" : {
     "total" : 1,
@@ -31,7 +31,7 @@ The output of the query looks like:
   },
   "hits" : {
     "total" : {
-      "value" : 7,
+      "value" : 3,
       "relation" : "eq"
     },
     "max_score" : 1.0,
@@ -39,7 +39,7 @@ The output of the query looks like:
       {
         "_index" : "business_logstash_wbsp",
         "_type" : "_doc",
-        "_id" : "hzr07XQBPTxunZpYis9c",
+        "_id" : "OEg573QBzOy_U32-2Hq1",
         "_score" : 1.0,
         "_source" : {
           "wbsp" : "smit           12345               1005000000000002"
@@ -48,7 +48,7 @@ The output of the query looks like:
       {
         "_index" : "business_logstash_wbsp",
         "_type" : "_doc",
-        "_id" : "iDr07XQBPTxunZpYis9g",
+        "_id" : "E0g573QBzOy_U32-GHor",
         "_score" : 1.0,
         "_source" : {
           "wbsp" : "smit           12345               1005000000000002"
@@ -57,43 +57,7 @@ The output of the query looks like:
       {
         "_index" : "business_logstash_wbsp",
         "_type" : "_doc",
-        "_id" : "gTr07XQBPTxunZpYgc9w",
-        "_score" : 1.0,
-        "_source" : {
-          "wbsp" : "smit           12345               1005000000000002"
-        }
-      },
-      {
-        "_index" : "business_logstash_wbsp",
-        "_type" : "_doc",
-        "_id" : "ijr07XQBPTxunZpYkM8k",
-        "_score" : 1.0,
-        "_source" : {
-          "wbsp" : "smit           12345               1005000000000002"
-        }
-      },
-      {
-        "_index" : "business_logstash_wbsp",
-        "_type" : "_doc",
-        "_id" : "gjr07XQBPTxunZpYgc-Z",
-        "_score" : 1.0,
-        "_source" : {
-          "wbsp" : "smit           12345               1005000000000002"
-        }
-      },
-      {
-        "_index" : "business_logstash_wbsp",
-        "_type" : "_doc",
-        "_id" : "hDr07XQBPTxunZpYhM_v",
-        "_score" : 1.0,
-        "_source" : {
-          "wbsp" : "smit           12345               1005000000000002"
-        }
-      },
-      {
-        "_index" : "business_logstash_wbsp",
-        "_type" : "_doc",
-        "_id" : "hTr07XQBPTxunZpYhM_y",
+        "_id" : "KUg573QBzOy_U32-iHoa",
         "_score" : 1.0,
         "_source" : {
           "wbsp" : "smit           12345               1005000000000002"
@@ -102,6 +66,7 @@ The output of the query looks like:
     ]
   }
 }
+
 ```
  
 Once the data is availble in the index, we can use python `elastic-search` library to query the server, similiar to what we have seen above. Here is the python script, that reads the data, iterates through all records, and output the `wbsp` field value into a file.
@@ -157,6 +122,25 @@ for hit in res['hits']['hits']:
     hs.write("\n")
 hs.close()
 ```
+
+However, It does not limit to Python, as Elastic Search exposes Rest API, we can theoretically trigger it from anywhere, and get the expected outcome. Here is the equivalent cURL request
+
+```curl
+curl -X POST "localhost:9005/business_logstash_wbsp/_search" -H 'Content-Type: application/json' -d '
+{
+    "_source": "wbsp",
+   "query":{
+      "range":{
+         "@timestamp":{
+            "gte":"2020-10-03T15:30:00",
+            "lt":"2020-10-04T15:30:00"
+         }
+      }
+   }
+}
+'
+```
+
 
 Assumptions / Considerations:
 - In this use-case, I have assumed that that needs to be query 24hour records from previous day 11.30pm to today 11.30pm. [Can be changed, but will require code modifications]
