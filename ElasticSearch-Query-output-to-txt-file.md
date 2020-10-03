@@ -4,6 +4,7 @@ Assumptions:
 - In this use-case, I have assumed that that needs to be query 24hour records from previous day 11.30pm to today 11.30pm.
 - There is no cron-job to trigger the build for the python script.
 - Logstash will be sending data to Elastic search on index `business_logstash_wbsp`
+- Ruby Script at Logstash is still generating the WBSP format.
 
 Elastic Search Query:
 ```
