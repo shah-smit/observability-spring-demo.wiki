@@ -159,3 +159,6 @@ You will have to create a file name "change_history.csv" in the root directory w
 ```
 country, service_name, credhub_name, env, description, type, version, updatedAt
 ```
+
+[logstash-offline-plugins-7.17.7.zip](https://github.com/shah-smit/observability-spring-demo/files/11093003/logstash-offline-plugins-7.17.7.zip)
+
