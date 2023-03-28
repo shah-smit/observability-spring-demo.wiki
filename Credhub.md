@@ -162,3 +162,12 @@ country, service_name, credhub_name, env, description, type, version, updatedAt
 
 [logstash-offline-plugins-7.17.7.zip](https://github.com/shah-smit/observability-spring-demo/files/11093003/logstash-offline-plugins-7.17.7.zip)
 
+Install::
+```
+bin/logstash-plugin install file:///Users/Smit/Desktop/logstash-7.17.7/logstash-offline-plugins-7.17.7.zip
+```
+
+Update::
+```
+bin/logstash-plugin update logstash-integration-kafka 
+```
